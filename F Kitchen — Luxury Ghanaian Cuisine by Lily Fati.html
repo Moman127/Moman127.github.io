@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>F Kitchen | Fine Ghanaian &amp; Continental Cuisine by Lily Fati</title>
+  <meta name="description" content="F Kitchen by Lily Fati — 20 years of luxury Ghanaian and continental culinary excellence at KNUST Gate, Kumasi, Ghana." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: {
+              DEFAULT: '#0E0E0E',
+              light: '#161616',
+              card: '#181818',
+              border: '#2B261C'
+            },
+            gold: {
+              DEFAULT: '#C9A84C',
+              light: '#DFC26E',
+              bright: '#D4AF37',
+              muted: '#8F7533'
+            },
+            ivory: {
+              DEFAULT: '#F8F5EE',
+              muted: '#CFC9BC',
+              subtle: '#9C9688'
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Base luxury refinements */
+    body {
+      background-color: #0E0E0E;
+      color: #F8F5EE;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background-color: #C9A84C;
+      color: #0E0E0E;
+    }
+
+    /* Subtle gold grain/glow background accents */
+    .gold-divider {
+      height: 1px;
+      background: linear-gradient(90deg, rgba(201,168,76,0) 0%, rgba(201,168,76,0.55) 50%, rgba(201,168,76,0) 100%);
+    }
+
+    /* Editorial reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0E0E0E;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3A3220;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C9A84C;
+    }
+
+    /* Hero fallback gradient behind photo */
+    .hero-bg {
+      background: radial-gradient(circle at 70% 30%, rgba(201,168,76,0.14), rgba(14,14,14,0.92) 60%), #111111;
+    }
+
+    /* Card image zoom */
+    .menu-card:hover .menu-img {
+      transform: scale(1.06);
+    }
+
+    /* Drawer & Modal transitions */
+    .drawer-backdrop {
+      transition: opacity 0.3s ease;
+    }
+    .drawer-panel {
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- ==================== NAVIGATION ==================== -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 border-b border-transparent">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 h-20 flex items-center justify-between">
+      <!-- Monogram / Brand -->
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-full border border-gold/70 flex items-center justify-center bg-obsidian-light group-hover:border-gold transition-colors">
+          <span class="font-serif text-lg font-semibold text-gold tracking-wider">FK</span>
+        </div>
+        <div class="leading-tight">
+          <span class="font-serif text-xl sm:text-2xl font-semibold tracking-wide text-ivory block">F Kitchen</span>
+          <span class="text-[10px] uppercase tracking-[0.26em] text-gold/90 block">By Lily Fati</span>
+        </div>
+      </a>
+
+      <!-- Desktop Links -->
+      <nav class="hidden md:flex items-center gap-8 text-xs uppercase tracking-[0.2em] text-ivory-muted">
+        <a href="#heritage" class="hover:text-gold transition-colors">Heritage</a>
+        <a href="#menu" class="hover:text-gold transition-colors">Menu</a>
+        <a href="#catering" class="hover:text-gold transition-colors">Catering</a>
+        <a href="#visit" class="hover:text-gold transition-colors">Visit Us</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-3 sm:gap-4">
+        <button id="cartToggleBtn" onclick="openCart()" class="relative inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full border border-gold/60 bg-gold/10 hover:bg-gold hover:text-obsidian text-gold text-xs uppercase tracking-[0.16em] font-medium transition-all duration-300">
+          <!-- Bag Icon -->
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span class="hidden sm:inline">Order Now</span>
+          <span id="cartCountBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-gold text-obsidian text-[11px] font-bold">0</span>
+        </button>
+
+        <!-- Mobile Hamburger -->
+        <button id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-full border border-obsidian-border text-ivory hover:text-gold hover:border-gold/50 transition-colors">
+          <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden bg-obsidian-light/98 backdrop-blur-xl border-t border-obsidian-border px-6 py-6">
+      <div class="flex flex-col gap-5 text-sm uppercase tracking-[0.2em] text-ivory-muted">
+        <a href="#heritage" onclick="toggleMobileMenu()" class="hover:text-gold transition-colors">Heritage</a>
+        <a href="#menu" onclick="toggleMobileMenu()" class="hover:text-gold transition-colors">Signature Menu</a>
+        <a href="#catering" onclick="toggleMobileMenu()" class="hover:text-gold transition-colors">Catering &amp; Events</a>
+        <a href="#visit" onclick="toggleMobileMenu()" class="hover:text-gold transition-colors">Visit Us</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="top" class="relative min-h-screen flex items-center justify-center overflow-hidden hero-bg pt-20">
+    <!-- Background Image with Dark Editorial Overlay -->
+    <div class="absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=2000&q=80"
+        alt="Gourmet grilled cuisine at F Kitchen"
+        onerror="this.style.display='none'"
+        class="w-full h-full object-cover object-center opacity-45 scale-105"
+      />
+      <div class="absolute inset-0 bg-gradient-to-b from-obsidian/85 via-obsidian/65 to-obsidian"></div>
+      <div class="absolute inset-0 bg-gradient-to-r from-obsidian/80 via-transparent to-obsidian/80"></div>
+    </div>
+
+    <!-- Content -->
+    <div class="relative z-10 max-w-5xl mx-auto px-5 sm:px-8 text-center py-16">
+      <!-- Heritage Badge -->
+      <div class="inline-flex items-center gap-2.5 px-5 py-2 rounded-full border border-gold/40 bg-obsidian/70 backdrop-blur-md mb-8">
+        <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
+        <span class="text-[11px] sm:text-xs uppercase tracking-[0.26em] text-gold-light font-medium">
+          Est. 2006 &bull; 20 Years of Culinary Excellence
+        </span>
+      </div>
+
+      <!-- Headline -->
+      <h1 class="font-serif text-5xl sm:text-7xl lg:text-8xl font-semibold tracking-tight text-ivory leading-[1.05] mb-6">
+        F <span class="italic font-normal text-gold">Kitchen</span>
+      </h1>
+
+      <div class="w-24 h-[1px] bg-gold/60 mx-auto mb-7"></div>
+
+      <!-- Subheadline -->
+      <p class="max-w-2xl mx-auto text-base sm:text-lg lg:text-xl text-ivory-muted font-light leading-relaxed mb-10">
+        Fine Ghanaian &amp; continental cuisine crafted with unwavering passion by <span class="text-ivory font-medium">Lily Fati</span> at <span class="text-gold-light">KNUST Gate, Kumasi</span>. Where heritage meets elevated hospitality.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#menu" class="w-full sm:w-auto px-8 py-4 rounded-full bg-gold hover:bg-gold-light text-obsidian font-semibold text-xs uppercase tracking-[0.2em] transition-all duration-300 shadow-lg shadow-gold/15">
+          Explore the Menu
+        </a>
+        <button onclick="openCart()" class="w-full sm:w-auto px-8 py-4 rounded-full border border-ivory/30 hover:border-gold hover:text-gold bg-obsidian/40 backdrop-blur-sm text-ivory text-xs uppercase tracking-[0.2em] font-medium transition-all duration-300">
+          Order for Delivery / Pickup
+        </button>
+      </div>
+    </div>
+
+    <!-- Scroll Cue -->
+    <a href="#heritage" class="hidden sm:flex flex-col items-center gap-2 absolute bottom-8 left-1/2 -translate-x-1/2 text-gold/70 hover:text-gold transition-colors">
+      <span class="text-[10px] uppercase tracking-[0.3em]">Discover</span>
+      <span class="w-[1px] h-10 bg-gradient-to-b from-gold/70 to-transparent"></span>
+    </a>
+  </section>
+
+  <!-- ==================== OUR HERITAGE ==================== -->
+  <section id="heritage" class="py-24 sm:py-32 px-5 sm:px-8 lg:px-10 bg-obsidian">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <!-- Editorial Image Column -->
+        <div class="lg:col-span-6 reveal">
+          <div class="relative">
+            <div class="absolute -inset-3 rounded-2xl border border-gold/25 -z-0 hidden sm:block"></div>
+            <div class="relative overflow-hidden rounded-2xl bg-obsidian-card aspect-[4/5] shadow-2xl">
+              <img
+                src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1200&q=80"
+                alt="Signature dishes prepared with passion at F Kitchen"
+                onerror="this.src='https://placehold.co/800x1000/181818/C9A84C?text=F+Kitchen+Heritage'"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent"></div>
+              <div class="absolute bottom-6 left-6 right-6 p-5 rounded-xl bg-obsidian/80 backdrop-blur-md border border-gold/25">
+                <p class="font-serif italic text-gold-light text-lg leading-snug">
+                  &ldquo;Every plate that leaves our kitchen carries twenty years of love, patience, and pride.&rdquo;
+                </p>
+                <p class="text-[11px] uppercase tracking-[0.22em] text-ivory-muted mt-2">&mdash; Lily Fati, Founder</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Story Column -->
+        <div class="lg:col-span-6 reveal">
+          <span class="text-xs uppercase tracking-[0.3em] text-gold font-medium block mb-4">Our Heritage</span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-ivory leading-[1.15] mb-6">
+            Two Decades of Unforgettable Taste at <span class="italic text-gold font-normal">KNUST Gate</span>
+          </h2>
+          <div class="space-y-5 text-ivory-muted font-light leading-relaxed text-[15px] sm:text-base">
+            <p>
+              Since opening our doors in <strong class="text-ivory font-medium">2006</strong>, <strong class="text-ivory font-medium">F Kitchen</strong> has been more than a dining destination at KNUST Gate—it has been a cherished culinary landmark in Kumasi. Founded by <strong class="text-ivory font-medium">Lily Fati</strong>, our kitchen was built on a singular promise: to honor authentic Ghanaian recipes while delivering the warmth, consistency, and presentation of a fine-dining house.
+            </p>
+            <p>
+              From generations of university students and faculty to families and corporate leaders across the Ashanti Region, our guests return for our hand-pounded fufu, charcoal-grilled Volta tilapia, velvety omo tuo, and authentic Northern Tuo Zaafi.
+            </p>
+          </div>
+
+          <!-- Stats -->
+          <div class="grid grid-cols-3 gap-4 sm:gap-6 mt-10 pt-10 border-t border-obsidian-border">
+            <div>
+              <div class="font-serif text-3xl sm:text-4xl font-semibold text-gold">20+</div>
+              <div class="text-[11px] sm:text-xs uppercase tracking-[0.16em] text-ivory-subtle mt-1.5">Years of Excellence</div>
+            </div>
+            <div>
+              <div class="font-serif text-3xl sm:text-4xl font-semibold text-gold">50+</div>
+              <div class="text-[11px] sm:text-xs uppercase tracking-[0.16em] text-ivory-subtle mt-1.5">Signature Dishes</div>
+            </div>
+            <div>
+              <div class="font-serif text-3xl sm:text-4xl font-semibold text-gold">100k+</div>
+              <div class="text-[11px] sm:text-xs uppercase tracking-[0.16em] text-ivory-subtle mt-1.5">Satisfied Guests</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="gold-divider max-w-6xl mx-auto"></div>
+
+  <!-- ==================== SIGNATURE MENU ==================== -->
+  <section id="menu" class="py-24 sm:py-32 px-5 sm:px-8 lg:px-10 bg-obsidian-light">
+    <div class="max-w-7xl mx-auto">
+      <!-- Header -->
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="text-xs uppercase tracking-[0.3em] text-gold font-medium block mb-3">Curated Selections</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-ivory mb-4">Signature <span class="italic font-normal text-gold">Menu</span></h2>
+        <p class="text-ivory-muted font-light text-sm sm:text-base">
+          Freshly prepared daily using locally sourced spices, premium cuts, and time-honored techniques perfected over 20 years.
+        </p>
+      </div>
+
+      <!-- Category Tabs -->
+      <div id="menuTabs" class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-14 reveal">
+        <button data-category="All" class="menu-tab active px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.18em] font-medium transition-all duration-300 bg-gold text-obsidian">
+          All Dishes
+        </button>
+        <button data-category="Traditional Classics / Soups" class="menu-tab px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.18em] font-medium transition-all duration-300 border border-obsidian-border text-ivory-muted hover:border-gold/50 hover:text-gold">
+          Traditional Classics
+        </button>
+        <button data-category="Grilled & Mains" class="menu-tab px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.18em] font-medium transition-all duration-300 border border-obsidian-border text-ivory-muted hover:border-gold/50 hover:text-gold">
+          Grilled &amp; Mains
+        </button>
+        <button data-category="Northern Specialties" class="menu-tab px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.18em] font-medium transition-all duration-300 border border-obsidian-border text-ivory-muted hover:border-gold/50 hover:text-gold">
+          Northern Specialties
+        </button>
+        <button data-category="Sides & Drinks" class="menu-tab px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.18em] font-medium transition-all duration-300 border border-obsidian-border text-ivory-muted hover:border-gold/50 hover:text-gold">
+          Sides &amp; Drinks
+        </button>
+      </div>
+
+      <!-- Menu Grid -->
+      <div id="menuGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 lg:gap-7">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CATERING & PRIVATE EVENTS ==================== -->
+  <section id="catering" class="relative py-24 sm:py-32 px-5 sm:px-8 lg:px-10 overflow-hidden bg-obsidian">
+    <div class="absolute inset-0">
+      <img
+        src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=1800&q=80"
+        alt="Luxury catering and events by F Kitchen"
+        onerror="this.style.display='none'"
+        class="w-full h-full object-cover opacity-20"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/90 to-obsidian/80"></div>
+    </div>
+
+    <div class="relative z-10 max-w-5xl mx-auto text-center rounded-3xl border border-gold/30 bg-obsidian-card/75 backdrop-blur-md p-8 sm:p-14 lg:p-16 reveal">
+      <span class="inline-block text-[11px] uppercase tracking-[0.3em] text-gold font-medium mb-4">Bespoke Hospitality</span>
+      <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-ivory mb-5">
+      <div class="flex flex-wrap items-center justify-center gap-6 text-xs uppercase tracking-[0.2em] text-ivory-subtle mb-8">
+        <span>&#9670; Weddings</span>
+        <span>&#9670; Corporate Luncheons</span>
+        <span>&#9670; KNUST Graduations</span>
+        <span>&#9670; Private Dining</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-4 text-sm text-gold-light mb-8">
+        <a href="tel:0552908304" class="hover:text-gold transition-colors">0552908304</a>
+        <span class="text-gold/40">|</span>
+        <a href="tel:0501404658" class="hover:text-gold transition-colors">0501404658</a>
+      </div>
+      <button onclick="openCateringModal()" class="px-9 py-4 rounded-full bg-gold hover:bg-gold-light text-obsidian text-xs uppercase tracking-[0.22em] font-semibold transition-all duration-300 shadow-lg shadow-gold/15">
+        Request Catering Proposal
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== TESTIMONIALS ==================== -->
+  <section class="py-24 px-5 sm:px-8 lg:px-10 bg-obsidian-light border-t border-obsidian-border">
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center max-w-xl mx-auto mb-14 reveal">
+        <span class="text-xs uppercase tracking-[0.3em] text-gold font-medium block mb-3">Guest Reflections</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ivory">Cherished Across <span class="italic font-normal text-gold">Generations</span></h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-7">
+        <!-- Quote 1 -->
+        <div class="p-8 rounded-2xl bg-obsidian-card border border-obsidian-border hover:border-gold/35 transition-colors reveal">
+          <div class="text-gold text-sm tracking-widest mb-5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="font-serif italic text-ivory/90 text-lg leading-relaxed mb-6">
+            &ldquo;From my first year at KNUST in 2011 to my wedding reception last year, Lily Fati&rsquo;s Jollof and grilled tilapia have never once missed the mark.&rdquo;
+          </p>
+          <div class="pt-4 border-t border-obsidian-border">
+            <p class="text-sm font-medium text-ivory">Kwame Mensah</p>
+            <p class="text-[11px] uppercase tracking-[0.18em] text-gold/80 mt-0.5">KNUST Alumnus &bull; Kumasi</p>
+          </div>
+        </div>
+
+        <!-- Quote 2 -->
+        <div class="p-8 rounded-2xl bg-obsidian-card border border-obsidian-border hover:border-gold/35 transition-colors reveal">
+          <div class="text-gold text-sm tracking-widest mb-5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="font-serif italic text-ivory/90 text-lg leading-relaxed mb-6">
+            &ldquo;Our faculty hosts guests from around the world, and F Kitchen is always our first call. Authentic Ghanaian soul presented with true elegance.&rdquo;
+          </p>
+          <div class="pt-4 border-t border-obsidian-border">
+            <p class="text-sm font-medium text-ivory">Dr. Abena Osei</p>
+            <p class="text-[11px] uppercase tracking-[0.18em] text-gold/80 mt-0.5">Long-time Patron</p>
+          </div>
+        </div>
+
+        <!-- Quote 3 -->
+        <div class="p-8 rounded-2xl bg-obsidian-card border border-obsidian-border hover:border-gold/35 transition-colors reveal">
+          <div class="text-gold text-sm tracking-widest mb-5">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="font-serif italic text-ivory/90 text-lg leading-relaxed mb-6">
+            &ldquo;The Waakye Supreme and Sobolo Reserve are unmatched in Kumasi. Warm hospitality, generous portions, and flavors you remember for weeks.&rdquo;
+          </p>
+          <div class="pt-4 border-t border-obsidian-border">
+            <p class="text-sm font-medium text-ivory">Yaw Boateng</p>
+            <p class="text-[11px] uppercase tracking-[0.18em] text-gold/80 mt-0.5">Business Executive</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VISIT US / LOCATION ==================== -->
+  <section id="visit" class="py-24 sm:py-32 px-5 sm:px-8 lg:px-10 bg-obsidian">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
+        <!-- Info Card -->
+        <div class="lg:col-span-6 flex flex-col justify-center reveal">
+          <span class="text-xs uppercase tracking-[0.3em] text-gold font-medium block mb-3">Visit Us</span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-ivory mb-6">
+            Find Us at <span class="italic font-normal text-gold">KNUST Gate</span>
+          </h2>
+          <p class="text-ivory-muted font-light leading-relaxed mb-8">
+            Whether you are joining us for a relaxed lunch, picking up dinner for the family, or coordinating a private order, our doors are open seven days a week.
+          </p>
+
+          <div class="space-y-6 border-t border-obsidian-border pt-8">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-full border border-gold/40 flex items-center justify-center text-gold shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <div>
+                <h4 class="text-xs uppercase tracking-[0.2em] text-gold font-medium">Location</h4>
+                <p class="text-ivory mt-1">KNUST Main Gate, Kumasi, Ashanti Region, Ghana</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-full border border-gold/40 flex items-center justify-center text-gold shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <div>
+                <h4 class="text-xs uppercase tracking-[0.2em] text-gold font-medium">Opening Hours</h4>
+                <p class="text-ivory mt-1">Monday – Saturday: 8:00 AM – 9:30 PM</p>
+                <p class="text-ivory-muted text-sm">Sunday: 11:00 AM – 8:30 PM</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-full border border-gold/40 flex items-center justify-center text-gold shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+              </div>
+              <div>
+                <h4 class="text-xs uppercase tracking-[0.2em] text-gold font-medium">Direct Line &amp; WhatsApp</h4>
+                <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3 text-ivory mt-1">
+                  <a href="tel:0552908304" class="hover:text-gold transition-colors font-medium">0552908304</a>
+                  <span class="hidden sm:inline text-gold/40">&bull;</span>
+                  <a href="tel:0501404658" class="hover:text-gold transition-colors font-medium">0501404658</a>
+                </div>
+                <div class="flex flex-wrap items-center gap-4 mt-2.5">
+                  <a href="https://wa.me/233552908304?text=Hello%20F%20Kitchen%2C%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-gold hover:text-gold-light transition-colors">
+                    WhatsApp 0552908304 &rarr;
+                  </a>
+                  <a href="https://wa.me/233501404658?text=Hello%20F%20Kitchen%2C%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-ivory-muted hover:text-gold transition-colors">
+                    WhatsApp 0501404658 &rarr;
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stylized Location Card -->
+        <div class="lg:col-span-6 reveal">
+          <div class="h-full min-h-[340px] rounded-3xl border border-gold/30 bg-obsidian-card p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden">
+            <div class="absolute inset-0 opacity-15" style="background-image: radial-gradient(#C9A84C 1px, transparent 1px); background-size: 24px 24px;"></div>
+            <div class="relative z-10 flex items-center justify-between">
+              <span class="px-4 py-1.5 rounded-full bg-gold/15 border border-gold/40 text-gold text-[11px] uppercase tracking-[0.2em]">Kumasi, Ghana</span>
+              <span class="text-xs text-ivory-subtle tracking-widest">6.6745&deg; N, 1.5716&deg; W</span>
+            </div>
+
+            <div class="relative z-10 my-10 text-center">
+              <div class="w-16 h-16 mx-auto rounded-full bg-gold/15 border border-gold/60 flex items-center justify-center mb-4">
+                <span class="font-serif text-2xl font-semibold text-gold">FK</span>
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl text-ivory mb-2">F Kitchen &mdash; Flagship</h3>
+              <p class="text-ivory-muted text-sm max-w-sm mx-auto">Located right at the iconic KNUST Main Gate. Convenient pickup, dine-in ambiance, and rapid dispatch across Kumasi.</p>
+            </div>
+
+            <div class="relative z-10 flex flex-col sm:flex-row gap-3">
+              <a href="https://maps.google.com/?q=KNUST+Main+Gate+Kumasi+Ghana" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-3.5 rounded-full border border-gold/60 hover:bg-gold hover:text-obsidian text-gold text-xs uppercase tracking-[0.18em] font-medium transition-all duration-300">
+                Open in Google Maps
+              </a>
+              <button onclick="openCart()" class="flex-1 text-center py-3.5 rounded-full bg-gold hover:bg-gold-light text-obsidian text-xs uppercase tracking-[0.18em] font-semibold transition-all duration-300">
+                Start Your Order
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-obsidian-light border-t border-obsidian-border py-14 px-5 sm:px-8 lg:px-10">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8 pb-10 border-b border-obsidian-border">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full border border-gold/60 flex items-center justify-center">
+            <span class="font-serif text-lg text-gold">FK</span>
+          </div>
+          <div>
+            <p class="font-serif text-xl text-ivory">F Kitchen</p>
+            <p class="text-[10px] uppercase tracking-[0.25em] text-gold/80">Est. 2006 &bull; KNUST Gate</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col items-center gap-2">
+          <div class="flex flex-wrap justify-center gap-6 text-xs uppercase tracking-[0.2em] text-ivory-muted">
+            <a href="#heritage" class="hover:text-gold transition-colors">Heritage</a>
+            <a href="#menu" class="hover:text-gold transition-colors">Menu</a>
+            <a href="#catering" class="hover:text-gold transition-colors">Catering</a>
+            <a href="#visit" class="hover:text-gold transition-colors">Visit Us</a>
+          </div>
+          <div class="flex items-center gap-3 text-xs text-gold-light/90 mt-1">
+            <a href="tel:0552908304" class="hover:text-gold transition-colors">0552908304</a>
+            <span class="text-gold/40">&bull;</span>
+            <a href="tel:0501404658" class="hover:text-gold transition-colors">0501404658</a>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-6 text-xs uppercase tracking-[0.2em] text-ivory-muted">
+          <a href="#heritage" class="hover:text-gold transition-colors">Heritage</a>
+          <a href="#menu" class="hover:text-gold transition-colors">Menu</a>
+          <a href="#catering" class="hover:text-gold transition-colors">Catering</a>
+          <a href="#visit" class="hover:text-gold transition-colors">Visit Us</a>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a href="#top" aria-label="Instagram" class="w-9 h-9 rounded-full border border-obsidian-border hover:border-gold hover:text-gold flex items-center justify-center text-ivory-muted transition-colors">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="#top" aria-label="Facebook" class="w-9 h-9 rounded-full border border-obsidian-border hover:border-gold hover:text-gold flex items-center justify-center text-ivory-muted transition-colors">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <p class="text-center text-xs text-ivory-subtle pt-8 tracking-wide">
+        &copy; 2027 F Kitchen by Lily Fati. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== SLIDE-OVER ORDER DRAWER ==================== -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+    <div id="cartBackdrop" onclick="closeCart()" class="drawer-backdrop absolute inset-0 bg-black/75 backdrop-blur-sm opacity-0"></div>
+    <aside id="cartPanel" class="drawer-panel absolute top-0 right-0 h-full w-full max-w-md bg-obsidian-light border-l border-obsidian-border flex flex-col translate-x-full shadow-2xl">
+      <!-- Header -->
+      <div class="px-6 py-5 border-b border-obsidian-border flex items-center justify-between">
+        <div>
+          <h3 class="font-serif text-2xl text-ivory">Your Order</h3>
+          <p class="text-[11px] uppercase tracking-[0.2em] text-gold mt-0.5">F Kitchen &bull; KNUST Gate</p>
+        </div>
+        <button onclick="closeCart()" aria-label="Close Order Drawer" class="p-2 rounded-full border border-obsidian-border text-ivory-muted hover:text-gold hover:border-gold/50 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Items -->
+      <div id="cartItems" class="flex-1 overflow-y-auto p-6 space-y-4">
+        <!-- Populated via JS -->
+      </div>
+
+      <!-- Checkout Form -->
+      <div id="cartFooter" class="p-6 border-t border-obsidian-border bg-obsidian">
+        <div class="flex items-center justify-between mb-5">
+          <span class="text-xs uppercase tracking-[0.2em] text-ivory-muted">Subtotal</span>
+          <span id="cartSubtotal" class="font-serif text-2xl font-semibold text-gold">₵0.00</span>
+        </div>
+
+        <form id="orderForm" onsubmit="submitOrder(event)" class="space-y-3">
+          <div class="grid grid-cols-2 gap-2 p-1 rounded-full bg-obsidian-card border border-obsidian-border">
+            <button type="button" id="modePickup" onclick="setFulfillment('Pickup')" class="py-2 rounded-full text-[11px] uppercase tracking-[0.18em] font-semibold bg-gold text-obsidian transition-all">Pickup</button>
+            <button type="button" id="modeDelivery" onclick="setFulfillment('Delivery')" class="py-2 rounded-full text-[11px] uppercase tracking-[0.18em] font-medium text-ivory-muted hover:text-ivory transition-all">Delivery</button>
+          </div>
+          <input type="text" id="custName" required placeholder="Full Name" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-card border border-obsidian-border text-sm text-ivory placeholder-ivory-subtle focus:outline-none focus:border-gold" />
+          <input type="tel" id="custPhone" required placeholder="Phone Number (e.g., 024...)" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-card border border-obsidian-border text-sm text-ivory placeholder-ivory-subtle focus:outline-none focus:border-gold" />
+          <input type="text" id="custNotes" placeholder="Notes / Delivery Location (optional)" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-card border border-obsidian-border text-sm text-ivory placeholder-ivory-subtle focus:outline-none focus:border-gold" />
+          <button type="submit" class="w-full py-3.5 rounded-full bg-gold hover:bg-gold-light text-obsidian text-xs uppercase tracking-[0.22em] font-semibold transition-all">
+            Place Order Request
+          </button>
+        </form>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== CATERING INQUIRY MODAL ==================== -->
+  <div id="cateringModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div onclick="closeCateringModal()" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-lg rounded-3xl bg-obsidian-light border border-gold/30 p-7 sm:p-9 shadow-2xl">
+      <button onclick="closeCateringModal()" aria-label="Close Modal" class="absolute top-5 right-5 p-2 rounded-full border border-obsidian-border text-ivory-muted hover:text-gold">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+      <span class="text-[11px] uppercase tracking-[0.25em] text-gold font-medium">Private Events</span>
+      <h3 class="font-serif text-3xl text-ivory mt-1 mb-2">Catering Inquiry</h3>
+      <p class="text-ivory-muted text-sm font-light mb-6">Tell us about your event and Lily Fati&rsquo;s team will respond with a tailored proposal.</p>
+
+      <form id="cateringForm" onsubmit="submitCatering(event)" class="space-y-4">
+        <input type="text" required placeholder="Your Name / Organization" class="w-full px-4 py-3 rounded-xl bg-obsidian-card border border-obsidian-border text-sm text-ivory placeholder-ivory-subtle focus:outline-none focus:border-gold" />
+        <div class="grid sm:grid-cols-2 gap-4">
+          <input type="tel" required placeholder="Phone Number" class="w-full px-4 py-3 rounded-xl bg-obsidian-card border border-obsidian-border text-sm text-ivory placeholder-ivory-subtle focus:outline-none focus:border-gold" />
+          <input type="number" min="10" required placeholder="Estimated Guests" class="w-full px-4 py-3 rounded-xl bg-obsidian-card border border-obsidian-border text-sm text-ivory placeholder-ivory-subtle focus:outline-none focus:border-gold" />
+        </div>
+        <select required class="w-full px-4 py-3 rounded-xl bg-obsidian-card border border-obsidian-border text-sm text-ivory focus:outline-none focus:border-gold">
+          <option value="" disabled selected>Select Event Type</option>
+          <option>Wedding / Traditional Marriage</option>
+          <option>Corporate Luncheon / Conference</option>
+          <option>KNUST Graduation / Campus Event</option>
+          <option>Private Celebration / Birthday</option>
+        </select>
+        <textarea rows="3" placeholder="Preferred date, venue in Kumasi, and menu preferences..." class="w-full px-4 py-3 rounded-xl bg-obsidian-card border border-obsidian-border text-sm text-ivory placeholder-ivory-subtle focus:outline-none focus:border-gold"></textarea>
+        <button type="submit" class="w-full py-3.5 rounded-full bg-gold hover:bg-gold-light text-obsidian text-xs uppercase tracking-[0.22em] font-semibold transition-all">
+          Submit Inquiry
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST / CONFIRMATION MESSAGE ==================== -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden px-6 py-3.5 rounded-full bg-gold text-obsidian text-xs font-semibold tracking-wide shadow-2xl"></div>
+
+  <!-- ==================== ORDER CONFIRMATION MODAL ==================== -->
+  <div id="orderConfirmModal" class="fixed inset-0 z-[55] hidden items-center justify-center p-4">
+    <div onclick="closeOrderConfirmModal()" class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+    <div class="relative z-10 w-full max-w-md rounded-3xl bg-obsidian-light border border-gold/40 p-7 sm:p-8 text-center shadow-2xl">
+      <div class="w-14 h-14 mx-auto rounded-full bg-gold/15 border border-gold/60 flex items-center justify-center text-gold mb-4">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+      <h3 class="font-serif text-2xl sm:text-3xl text-ivory mb-2">Order Request Received</h3>
+      <p id="orderConfirmText" class="text-ivory-muted text-sm font-light leading-relaxed mb-6"></p>
+      <div class="p-4 rounded-2xl bg-obsidian-card border border-obsidian-border mb-6">
+        <p class="text-[11px] uppercase tracking-[0.2em] text-gold mb-2">Direct Confirmation Lines</p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 text-sm text-ivory font-medium">
+          <a href="tel:0552908304" class="hover:text-gold transition-colors">0552908304</a>
+          <span class="hidden sm:inline text-gold/40">|</span>
+          <a href="tel:0501404658" class="hover:text-gold transition-colors">0501404658</a>
+        </div>
+      </div>
+      <div class="flex flex-col gap-3">
+        <a id="whatsappConfirmLink" href="https://wa.me/233552908304" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 rounded-full bg-gold hover:bg-gold-light text-obsidian text-xs uppercase tracking-[0.2em] font-semibold transition-all">
+          Send Order via WhatsApp
+        </a>
+        <button onclick="closeOrderConfirmModal()" class="w-full py-3 rounded-full border border-obsidian-border text-ivory-muted hover:text-gold hover:border-gold/50 text-xs uppercase tracking-[0.2em] transition-all">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    const MENU_ITEMS = [
+      {
+        id: 1,
+        name: "Fufu & Groundnut Soup (Nkatenkwan)",
+        category: "Traditional Classics / Soups",
+        price: 95,
+        description: "Smooth, hand-pounded cassava and plantain fufu served with rich, slow-simmered roasted peanut soup, tender goat meat or chicken, and aromatic local spices.",
+        image: "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 2,
+        name: "Fufu & Light Soup (Aponkye / Akokɔ Nkrakra)",
+        category: "Traditional Classics / Soups",
+        price: 95,
+        description: "Velvety pounded fufu paired with our signature crystal-clear, spicy tomato and garden-egg broth infused with prekese, ginger, and tender meat.",
+        image: "https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 3,
+        name: "Banku with Grilled Tilapia & Pepper",
+        category: "Grilled & Mains",
+        price: 120,
+        description: "Soft, fermented corn and cassava dough served alongside charcoal-grilled fresh Volta tilapia, smoky black pepper shito, fresh ground red pepper (kpakpo shito), sliced onions, and tomatoes.",
+        image: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 4,
+        name: "Omo Tuo (Rice Balls)",
+        category: "Traditional Classics / Soups",
+        price: 85,
+        description: "Soft, hand-rolled local rice balls served with your choice of velvety groundnut soup or rich palm nut soup (abenkwan), finished with succulent protein.",
+        image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 5,
+        name: "Tuo Zaafi (TZ)",
+        category: "Northern Specialties",
+        price: 85,
+        description: "Authentic Northern Ghanaian delicacy of smooth millet and corn dough accompanied by rich ayoyo (jute leaf) soup, savory tomato stew, and tender slow-braised beef or guinea fowl.",
+        image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 6,
+        name: "Kelewele (Spiced Fried Plantain)",
+        category: "Sides & Drinks",
+        price: 40,
+        description: "Golden ripe plantain cubes tossed in ginger, cloves, anise, and warm chili, fried crisp and finished with roasted groundnuts.",
+        image: "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 7,
+        name: "Sobolo Reserve",
+        category: "Sides & Drinks",
+        price: 30,
+        description: "Chilled artisanal hibiscus infusion steeped with fresh pineapple peel, cloves, ginger, and natural citrus.",
+        image: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: 8,
+        name: "Asaana (Caramelized Corn Drink)",
+        category: "Sides & Drinks",
+        price: 30,
+        description: "Traditional Ghanaian fermented corn drink sweetened with rich caramelized sugar and served chilled with a velvety finish.",
+        image: "https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=800&q=80"
+      }
+    ];
+
+    let cart = [];
+    let fulfillmentMode = "Pickup";
+
+    // Render Menu
+    function renderMenu(category = "All") {
+      const grid = document.getElementById("menuGrid");
+      const filtered = category === "All"
+        ? MENU_ITEMS
+        : MENU_ITEMS.filter(item => item.category === category);
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="menu-card group rounded-2xl overflow-hidden bg-obsidian-card border border-obsidian-border hover:border-gold/40 transition-all duration-300 flex flex-col">
+          <div class="relative aspect-[4/3] overflow-hidden bg-obsidian">
+            <img
+              src="${item.image}"
+              alt="${item.name}"
+              onerror="this.src='https://placehold.co/600x450/181818/C9A84C?text=F+Kitchen'"
+              class="menu-img w-full h-full object-cover transition-transform duration-700"
+            />
+            <div class="absolute top-3 right-3 px-3 py-1 rounded-full bg-obsidian/85 backdrop-blur-sm border border-gold/40 text-gold font-serif font-semibold text-sm">
+              ₵${item.price}
+            </div>
+          </div>
+          <div class="p-5 flex-1 flex flex-col">
+            <span class="text-[10px] uppercase tracking-[0.2em] text-gold/80 mb-1.5">${item.category}</span>
+            <h3 class="font-serif text-lg font-medium text-ivory leading-snug mb-2">${item.name}</h3>
+            <p class="text-xs text-ivory-muted font-light leading-relaxed mb-5 flex-1">${item.description}</p>
+            <button
+              onclick="addToCart(${item.id})"
+              class="w-full py-2.5 rounded-full border border-gold/50 text-gold hover:bg-gold hover:text-obsidian text-[11px] uppercase tracking-[0.18em] font-semibold transition-all duration-300"
+            >
+              Add to Order
+            </button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    // Tabs
+    document.querySelectorAll(".menu-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".menu-tab").forEach(b => {
+          b.classList.remove("bg-gold", "text-obsidian");
+          b.classList.add("border", "border-obsidian-border", "text-ivory-muted");
+        });
+        btn.classList.add("bg-gold", "text-obsidian");
+        btn.classList.remove("border", "border-obsidian-border", "text-ivory-muted");
+        renderMenu(btn.dataset.category);
+      });
+    });
+
+    // Cart Logic
+    function addToCart(id) {
+      const item = MENU_ITEMS.find(m => m.id === id);
+      const existing = cart.find(c => c.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...item, qty: 1 });
+      }
+      updateCartUI();
+      showToast(`Added "${item.name}" to your order`);
+    }
+
+    function changeQty(id, delta) {
+      const entry = cart.find(c => c.id === id);
+      if (!entry) return;
+      entry.qty += delta;
+      if (entry.qty <= 0) {
+        cart = cart.filter(c => c.id !== id);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      document.getElementById("cartCountBadge").textContent = count;
+      document.getElementById("cartSubtotal").textContent = `₵${subtotal.toFixed(2)}`;
+
+      const container = document.getElementById("cartItems");
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-16">
+            <div class="w-14 h-14 rounded-full border border-obsidian-border flex items-center justify-center text-gold/60 mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+              </svg>
+            </div>
+            <p class="font-serif text-xl text-ivory mb-1">Your bag is empty</p>
+            <p class="text-xs text-ivory-subtle max-w-[220px]">Explore our signature menu and add your favorite dishes.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="flex items-center gap-4 p-3.5 rounded-2xl bg-obsidian-card border border-obsidian-border">
+          <img src="${item.image}" alt="${item.name}" onerror="this.style.display='none'" class="w-16 h-16 rounded-xl object-cover shrink-0 bg-obsidian" />
+          <div class="flex-1 min-w-0">
+            <h4 class="font-serif text-sm text-ivory truncate">${item.name}</h4>
+            <p class="text-xs text-gold mt-0.5">₵${(item.price * item.qty).toFixed(2)}</p>
+          </div>
+          <div class="flex items-center gap-2 border border-obsidian-border rounded-full px-2 py-1">
+            <button onclick="changeQty(${item.id}, -1)" class="w-6 h-6 rounded-full text-ivory-muted hover:text-gold text-sm font-semibold">−</button>
+            <span class="text-xs font-medium text-ivory w-4 text-center">${item.qty}</span>
+            <button onclick="changeQty(${item.id}, 1)" class="w-6 h-6 rounded-full text-ivory-muted hover:text-gold text-sm font-semibold">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openCart() {
+      const drawer = document.getElementById("cartDrawer");
+      const backdrop = document.getElementById("cartBackdrop");
+      const panel = document.getElementById("cartPanel");
+      drawer.classList.remove("hidden");
+      requestAnimationFrame(() => {
+        backdrop.classList.remove("opacity-0");
+        panel.classList.remove("translate-x-full");
+      });
+    }
+
+    function closeCart() {
+      const drawer = document.getElementById("cartDrawer");
+      const backdrop = document.getElementById("cartBackdrop");
+      const panel = document.getElementById("cartPanel");
+      backdrop.classList.add("opacity-0");
+      panel.classList.add("translate-x-full");
+      setTimeout(() => drawer.classList.add("hidden"), 350);
+    }
+
+    function setFulfillment(mode) {
+      fulfillmentMode = mode;
+      const pickupBtn = document.getElementById("modePickup");
+      const deliveryBtn = document.getElementById("modeDelivery");
+      if (mode === "Pickup") {
+        pickupBtn.className = "py-2 rounded-full text-[11px] uppercase tracking-[0.18em] font-semibold bg-gold text-obsidian transition-all";
+        deliveryBtn.className = "py-2 rounded-full text-[11px] uppercase tracking-[0.18em] font-medium text-ivory-muted hover:text-ivory transition-all";
+      } else {
+        deliveryBtn.className = "py-2 rounded-full text-[11px] uppercase tracking-[0.18em] font-semibold bg-gold text-obsidian transition-all";
+        pickupBtn.className = "py-2 rounded-full text-[11px] uppercase tracking-[0.18em] font-medium text-ivory-muted hover:text-ivory transition-all";
+      }
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      if (cart.length === 0) {
+        showToast("Please add at least one dish to your order.");
+        return;
+      }
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const notes = document.getElementById("custNotes").value.trim();
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const summary = cart.map(item => `${item.qty}x ${item.name}`).join(", ");
+      const waMessage = encodeURIComponent(
+        `Hello F Kitchen, my name is ${name} (${phone}). I would like to place a ${fulfillmentMode} order: ${summary}. Total: ₵${subtotal.toFixed(2)}.${notes ? " Notes: " + notes : ""}`
+      );
+
+      document.getElementById("orderConfirmText").textContent =
+        `Thank you, ${name}! Your ${fulfillmentMode} order request totaling ₵${subtotal.toFixed(2)} is ready. Reach us anytime on our direct lines below or send directly via WhatsApp.`;
+      document.getElementById("whatsappConfirmLink").href = `https://wa.me/233552908304?text=${waMessage}`;
+
+      cart = [];
+      updateCartUI();
+      e.target.reset();
+      closeCart();
+
+      const modal = document.getElementById("orderConfirmModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeOrderConfirmModal() {
+      const modal = document.getElementById("orderConfirmModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function submitCatering(e) {
+      e.preventDefault();
+      e.target.reset();
+      closeCateringModal();
+      showToast("Catering inquiry received! Lily Fati's team will contact you shortly.");
+    }
+
+    // Mobile Menu
+    function toggleMobileMenu() {
+      const menu = document.getElementById("mobileMenu");
+      const openIcon = document.getElementById("menuIconOpen");
+      const closeIcon = document.getElementById("menuIconClose");
+      menu.classList.toggle("hidden");
+      openIcon.classList.toggle("hidden");
+      closeIcon.classList.toggle("hidden");
+    }
+
+    // Toast Notification
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add("hidden"), 3500);
+    }
+
+    // Navbar scroll styling
+    window.addEventListener("scroll", () => {
+      const nav = document.getElementById("navbar");
+      if (window.scrollY > 40) {
+        nav.classList.add("bg-obsidian/92", "backdrop-blur-md", "border-obsidian-border");
+      } else {
+        nav.classList.remove("bg-obsidian/92", "backdrop-blur-md", "border-obsidian-border");
+      }
+    });
+
+    // Scroll reveal observer
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    // Init
+    renderMenu();
+    updateCartUI();
+  </script>
+</body>
+</html>
